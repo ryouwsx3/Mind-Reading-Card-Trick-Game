@@ -1,0 +1,363 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: radial-gradient(circle, #3a3a3a, #1a1a1a);
+    color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    background-color: rgba(44, 44, 44, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 2rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 95%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+}
+
+h1 {
+    color: #e0e0e0;
+    margin: 0 0 0.5rem 0;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+p#instructions {
+    color: #b0b0b0;
+    font-size: 1.1rem;
+    min-height: 1.5rem;
+    margin: 0;
+}
+
+.main-content {
+    display: flex;
+    gap: 2rem;
+}
+
+.side-panel {
+    flex: 0 0 180px;
+    padding-right: 1.5rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left;
+    transition: opacity 0.3s ease;
+}
+
+.side-panel.hidden {
+    display: none;
+}
+
+.side-panel h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+#setup-area label {
+    display: block;
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 0.5rem;
+}
+
+#card-count-input {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background-color: #333;
+    color: #fff;
+    font-size: 1.2rem;
+    box-sizing: border-box;
+    text-align: center;
+    -moz-appearance: textfield;
+}
+
+#card-count-input::-webkit-outer-spin-button,
+#card-count-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.setup-hint {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+.main-panel {
+    flex-grow: 1;
+    min-width: 0;
+    height: 550px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#card-selection-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #555 #2c2c2c;
+}
+
+#card-selection-area::-webkit-scrollbar { width: 8px; }
+#card-selection-area::-webkit-scrollbar-track { background: #2c2c2c; }
+#card-selection-area::-webkit-scrollbar-thumb {
+    background-color: #555;
+    border-radius: 4px;
+    border: 2px solid #2c2c2c;
+}
+
+#game-board {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    align-items: flex-start;
+    padding: 20px 0;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #555 #2c2c2c;
+}
+
+#game-board::-webkit-scrollbar { width: 8px; }
+#game-board::-webkit-scrollbar-track { background: #2c2c2c; }
+#game-board::-webkit-scrollbar-thumb {
+    background-color: #555;
+    border-radius: 4px;
+    border: 2px solid #2c2c2c;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card {
+    width: 80px;
+    height: 120px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    cursor: default;
+    transform-style: preserve-3d;
+}
+
+#card-selection-area .card {
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.card-inner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    padding: 5px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 0.9em;
+}
+
+.card-inner.red { color: #d92a2a; }
+.card-inner.black { color: #1a1a1a; }
+
+.card-top-left, .card-bottom-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    font-weight: bold;
+}
+.card-top-left { align-items: flex-start; padding-left: 5px; }
+.card-bottom-right { align-items: flex-end; padding-right: 5px; transform: rotate(180deg); }
+
+.value { font-size: 1.3rem; }
+.suit { font-size: 1rem; }
+.card-center.suit {
+    font-size: 2.5rem;
+    text-align: center;
+    line-height: 0;
+}
+
+.footer-controls {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    min-height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#controls {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+}
+
+button {
+    background-color: #007aff;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #005bb5;
+    transform: translateY(-2px);
+}
+
+button:active { 
+    transform: translateY(0);
+}
+
+#result h2 { margin-bottom: 1.5rem; }
+
+.final-card {
+    margin: 0 auto;
+    transform: scale(1.2);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes dealIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card.deal-in {
+    opacity: 0;
+    animation: dealIn 0.4s ease-out forwards;
+    animation-delay: var(--animation-delay, 0s);
+}
+
+@keyframes reveal {
+    0% { transform: scale(0.5) rotateY(-180deg); opacity: 0; }
+    60% { transform: scale(1.4) rotateY(10deg); opacity: 1; }
+    80% { transform: scale(1.1) rotateY(-5deg); }
+    100% { transform: scale(1.2) rotateY(0deg); }
+}
+
+.final-card.reveal-animation {
+    animation: reveal 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* --- Responsive Design for Mobile --- */
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 0; /* Remove padding, footer is in-flow now */
+    }
+
+    .container {
+        padding: 1rem;
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .header {
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    p#instructions {
+        font-size: 0.9rem;
+        min-height: 1.2rem;
+    }
+
+    .main-content {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .side-panel {
+        flex-basis: auto;
+        width: 100%;
+        border-right: none;
+        padding-right: 0;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 1rem;
+    }
+    
+    .side-panel h2 {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    #setup-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #card-count-input {
+        width: 60%;
+    }
+
+    .main-panel {
+        height: auto;
+        min-height: unset;
+    }
+
+    #card-selection-area, #game-board {
+        height: auto;
+        max-height: none;
+        overflow-y: visible;
+    }
+    
+    .footer-controls {
+        position: static; /* Revert fixed position */
+        background: transparent;
+        backdrop-filter: none;
+        margin-top: 1.5rem;
+        padding: 0;
+        z-index: auto;
+    }
+}
