@@ -15,13 +15,13 @@ const translations = {
     gameTitle: { en: 'Mind-Reading Card Trick', zh: '神奇纸牌魔术', ja: '読心術カードマジック', ko: '마인드 리딩 카드 마술' },
     settingsTitle: { en: 'Game Settings', zh: '游戏设置', ja: 'ゲーム設定', ko: '게임 설정' },
     cardCountLabel: { en: 'Slide/scroll to set card count:', zh: '请滑动手指或滚动鼠标中轮设定扑克牌张数', ja: 'スライド/スクロールで枚数設定', ko: '슬라이드/스크롤로 카드 수 설정' },
-    rangeHint: { en: '(Range: 1-99)', zh: '(范围: 1-99)', ja: '(範囲: 1-99)', ko: '(범위: 1-99)' },
+    rangeHint: { en: '(Range: 8-27)', zh: '(范围: 8-27)', ja: '(範囲: 8-27)', ko: '(범위: 8-27)' },
     languageTitle: { en: 'Language', zh: '语言', ja: '言語', ko: '언어' },
     resultTitle: { en: 'The card in your mind is...', zh: '你心里的牌是...', ja: 'あなたが心に思い浮かべたカードは…', ko: '당신이 마음속으로 생각한 카드는...' },
     col1: { en: 'Column 1', zh: '第 1 列', ja: '1列目', ko: '1열' },
     col2: { en: 'Column 2', zh: '第 2 列', ja: '2列目', ko: '2열' },
     col3: { en: 'Column 3', zh: '第 3 列', ja: '3列目', ko: '3열' },
-    alertRange: { en: 'Please enter a valid number between 1 and 99.', zh: '请输入1到99之间的有效数字。', ja: '1から99までの有効な数字を入力してください。', ko: '1부터 99까지 유효한 숫자를 입력하세요.' },
+    alertRange: { en: 'Please enter a valid number between 8 and 27.', zh: '请输入8到27之间的有效数字。', ja: '8から27までの有効な数字を入力してください。', ko: '8부터 27까지 유효한 숫자를 입력하세요。' },
     instructionsPick: { en: 'Pick a card from the deck, commit it to memory, then click the button below.', zh: '请从牌阵中选择一张，牢记在心，然后点击下方按钮。', ja: 'デッキからカードを一枚選び、記憶してから下のボタンを押してください。', ko: '덱에서 카드를 한 장 골라 외운 뒤, 아래 버튼을 클릭하세요.' },
     startText: { en: "I've Picked, Start the Trick", zh: '我已选好，开始魔术', ja: '選びました、開始', ko: '선택 완료, 시작' },
     roundText: { en: 'Round {round}/{total}: In which column is your card?', zh: '第 {round}/{total} 轮：你选的牌在哪一列？', ja: 'ラウンド {round}/{total}: あなたのカードは何列目にありますか？', ko: '라운드 {round}/{total}: 당신의 카드는 몇 번째 열에 있습니까?' },
@@ -111,12 +111,13 @@ function createCardHTML(cardData) {
 function calculateDeckSize(n) {
     if (n <= 9) return 9;
     let k = Math.ceil(n / 3);
-    if (k % 2 === 0) k++;
-    return 3 * k;
+    if (k % 2 === 0) k++; // k must be odd
+    if (k > 9) k = 9; // Limit k to max 9 (since it must be odd and <= 10)
+    return 3 * k; // T = 3 * k
 }
 
 function resetAndRender(n) {
-    if (isNaN(n) || n > 99 || n < 1) {
+    if (isNaN(n) || n > 28 || n < 8) {
         alert(t('alertRange'));
         cardCountInput.value = userCardCount;
         return;
